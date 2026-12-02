@@ -1,5 +1,3 @@
-'use client';
-
 import Link from "next/link";
 import {
     FileStack,
@@ -31,7 +29,8 @@ import {
     WandSparkles,
     Crop,
     FileMinus2,
-    PenTool
+    PenTool,
+    Camera
 } from "lucide-react";
 import { InternalLinkMap } from "@/components/seo/internal-link-map";
 import { AdBanner } from "@/components/ads/banner";
@@ -107,18 +106,12 @@ const toolCategories = [
                 color: "bg-pink-100 text-pink-600",
                 href: "/rotate-pdf",
             },
-        ],
-    },
-    {
-        category: "Optimize PDF",
-        description: "Compress and enhance your PDFs",
-        tools: [
             {
-                title: "Compress PDF",
-                description: "Hit 100KB, 200KB, 10MB, or Gmail’s 25MB cap.",
-                icon: Minimize2,
-                color: "bg-green-100 text-green-600",
-                href: "/compress-pdf",
+                title: "Scan to PDF",
+                description: "Camera document scanner with edge detection and shadow removal.",
+                icon: Camera,
+                color: "bg-sky-100 text-sky-600",
+                href: "/ocr-pdf",
             },
         ],
     },
@@ -363,9 +356,6 @@ const toolCategories = [
     },
 ];
 
-// Flatten all tools for the "All Tools" page
-const allTools = toolCategories.flatMap(cat => cat.tools);
-
 export default function WebHomePage({ latestPosts }: { latestPosts: HomeBlogCard[] }) {
     return (
         <div className="flex flex-col items-center">
@@ -458,7 +448,7 @@ export default function WebHomePage({ latestPosts }: { latestPosts: HomeBlogCard
                         href="/all-tools"
                         className="inline-flex items-center gap-2 px-8 py-4 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-semibold text-lg shadow-lg hover:shadow-xl"
                     >
-                        View All {allTools.length} Tools
+                        View All 50 Tools
                         <FileStack className="w-5 h-5" />
                     </Link>
                 </div>
@@ -525,17 +515,17 @@ export default function WebHomePage({ latestPosts }: { latestPosts: HomeBlogCard
                     <div className="grid md:grid-cols-3 gap-8">
                         <div className="flex flex-col items-center">
                             <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-xl font-bold border-2 border-indigo-600 mb-4 shadow-sm">1</div>
-                            <h4 className="text-xl font-semibold mb-2">Choose a Tool</h4>
+                            <h3 className="text-xl font-semibold mb-2">Choose a Tool</h3>
                             <p className="text-slate-500">Select what you want to do with your file.</p>
                         </div>
                         <div className="flex flex-col items-center">
                             <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-xl font-bold border-2 border-indigo-600 mb-4 shadow-sm">2</div>
-                            <h4 className="text-xl font-semibold mb-2">Upload File</h4>
-                            <p className="text-slate-500">Pick your file from your computer or phone.</p>
+                            <h3 className="text-xl font-semibold mb-2">Select Your File</h3>
+                            <p className="text-slate-500">Pick or drop your file from your computer or phone — nothing is uploaded.</p>
                         </div>
                         <div className="flex flex-col items-center">
                             <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-xl font-bold border-2 border-indigo-600 mb-4 shadow-sm">3</div>
-                            <h4 className="text-xl font-semibold mb-2">Download</h4>
+                            <h3 className="text-xl font-semibold mb-2">Download</h3>
                             <p className="text-slate-500">Get your processed file instantly.</p>
                         </div>
                     </div>
@@ -581,23 +571,23 @@ export default function WebHomePage({ latestPosts }: { latestPosts: HomeBlogCard
                             </div>
                             <div>
                                 <h4 className="font-semibold text-lg text-slate-800 mb-2">Do free PDF converters have file size limits?</h4>
-                                <p className="text-slate-600">Unlike many competitors that cap file sizes at 10MB or 50MB, Convertify operates with no artificial file size limits. Because we use your browser&apos;s power for client-side conversion, you can compress or merge large PDF files as long as your device has the memory to handle them.</p>
+                                <p className="text-slate-600">Most server-based converters cap free uploads at 10MB–50MB. Convertify supports files up to 200 MB per file (bounded only by your device&apos;s browser memory) because every conversion runs locally on your own device.</p>
                             </div>
                             <div>
                                 <h4 className="font-semibold text-lg text-slate-800 mb-2">Can I use PDF tools without creating an account?</h4>
-                                <p className="text-slate-600">Absolutely. Convertify is a &quot;no sign-up&quot; platform. There is no registration, no email requirement, and no subscription fees. You can use all our premium-grade features instantly and indefinitely without ever sharing your personal information.</p>
+                                <p className="text-slate-600">Absolutely. Convertify is a &quot;no sign-up&quot; platform. There is no registration, no email requirement, and no subscription fees. You can use all our features instantly without sharing personal information.</p>
                             </div>
                             <div>
                                 <h4 className="font-semibold text-lg text-slate-800 mb-2">How do I merge PDFs without uploading to servers?</h4>
-                                <p className="text-slate-600">Simply use our &quot;Merge PDF&quot; tool. Our advanced technology runs logic directly in your web browser (WebAssembly/Javascript), so your files are combined locally. This is the safest way to merge sensitive documents without risk of data breaches from server-side storage.</p>
+                                <p className="text-slate-600">Simply open our Merge PDF tool and drop your files. Convertify runs entirely in your browser with client-side JavaScript, so your files are combined locally without leaving your device. You can verify this in your browser&apos;s DevTools Network tab.</p>
                             </div>
                             <div>
                                 <h4 className="font-semibold text-lg text-slate-800 mb-2">What is the pricing for Convertify?</h4>
-                                <p className="text-slate-600">There is no pricing — Convertify is 100% free forever. Unlike Adobe Acrobat, SmallPDF, or iLovePDF that require subscriptions, Convertify has zero pricing tiers. All tools (merge, compress, convert, edit, sign) are completely free with no hidden costs. Simply open convertify.work in your browser and start using any tool instantly.</p>
+                                <p className="text-slate-600">There is no pricing — Convertify is 100% free with no paid tiers. All tools (merge, compress, convert, edit, sign, and more) work with no watermarks and no daily caps.</p>
                             </div>
                             <div>
                                 <h4 className="font-semibold text-lg text-slate-800 mb-2">Do I need to download Convertify?</h4>
-                                <p className="text-slate-600">No download is needed. Convertify works entirely in your web browser — Chrome, Firefox, Safari, or Edge. No desktop app, no extensions, no plugins. Just visit convertify.work on any device (Windows, Mac, iPhone, Android) and use all PDF tools instantly. Your files are processed locally in your browser for maximum privacy.</p>
+                                <p className="text-slate-600">No download is required. Convertify works directly in Chrome, Firefox, Safari, and Edge on Windows, Mac, Linux, iPhone, and Android. If you want offline mobile scanning or quick browser access, we also offer an optional Android app on Google Play and a Chrome extension.</p>
                             </div>
                         </div>
                     </div>

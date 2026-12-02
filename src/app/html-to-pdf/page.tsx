@@ -19,6 +19,20 @@ export const metadata: Metadata = {
     alternates: {
         canonical: "https://convertify.work/html-to-pdf",
     },
+    openGraph: {
+        title: seoData.title,
+        description: seoData.description,
+        url: "https://convertify.work/html-to-pdf",
+        siteName: "Convertify",
+        type: "website",
+        images: [{ url: "https://convertify.work/images/og-banner.png", width: 1200, height: 630, alt: seoData.title }],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: seoData.title,
+        description: seoData.description,
+        images: ["https://convertify.work/images/og-banner.png"],
+    },
 }
 
 export default function Page() {

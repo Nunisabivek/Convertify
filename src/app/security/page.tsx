@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { Shield, Lock, Server, Eye, Trash2, Globe, CheckCircle2 } from "lucide-react";
+import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 
 export const metadata: Metadata = {
     title: "Security & Privacy | Convertify",
@@ -9,11 +10,31 @@ export const metadata: Metadata = {
     alternates: {
         canonical: 'https://convertify.work/security',
     },
+    openGraph: {
+        title: "Security & Privacy | Convertify",
+        description: "All Convertify PDF processing happens in your browser, so files never leave your device. No account, no stored data.",
+        url: "https://convertify.work/security",
+        siteName: "Convertify",
+        type: "website",
+        images: [{ url: "https://convertify.work/images/og-banner.png", width: 1200, height: 630, alt: "Convertify Security & Privacy" }],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Security & Privacy | Convertify",
+        description: "All Convertify PDF processing happens locally in your browser — files never leave your device.",
+        images: ["https://convertify.work/images/og-banner.png"],
+    },
 };
 
 export default function SecurityPage() {
     return (
         <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+            <BreadcrumbSchema
+                items={[
+                    { name: "Home", url: "/" },
+                    { name: "Security", url: "/security" },
+                ]}
+            />
             {/* Hero Section */}
             <section className="py-16 px-4">
                 <div className="max-w-4xl mx-auto text-center">
@@ -31,6 +52,7 @@ export default function SecurityPage() {
 
             {/* Security Features Grid */}
             <section className="py-12 px-4">
+                <h2 className="sr-only">Core Privacy &amp; Security Guarantees</h2>
                 <div className="max-w-5xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {/* Feature 1 */}
                     <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow">

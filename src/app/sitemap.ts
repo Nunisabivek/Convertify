@@ -63,26 +63,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ]
 
     const staticPages: { path: string; priority: number; lastModified?: string }[] = [
-        { path: 'all-tools', priority: 0.8 },
+        { path: 'all-tools', priority: 0.8, lastModified: '2026-12-02' },
         { path: 'blog', priority: 0.7 },
         { path: 'pricing', priority: 0.6 },
         { path: 'contact', priority: 0.4, lastModified: '2026-10-04' },
-        { path: 'security', priority: 0.4 },
-        { path: 'about', priority: 0.4 },
+        { path: 'security', priority: 0.4, lastModified: '2026-12-02' },
+        { path: 'about', priority: 0.4, lastModified: '2026-12-02' },
         { path: 'privacy', priority: 0.3, lastModified: '2026-10-22' },
         { path: 'terms', priority: 0.3, lastModified: '2026-10-04' },
     ]
 
     // Keep these honest: Google stops trusting lastmod on sites whose dates don't match real changes.
-    // Home and static pages last changed 2026-10-22. Every tool page changed again on
-    // 2026-11-18 (3673284 cut the templated blocks), so tools carry that date.
+    // Home, all-tools, about, security, and tool schema/linking updated 2026-12-02.
     const lastUpdated = '2026-10-22'
-    const toolsUpdated = '2026-11-18'
+    const homeUpdated = '2026-12-02'
+    const toolsUpdated = '2026-12-02'
 
     const entries: MetadataRoute.Sitemap = [
         {
             url: baseUrl,
-            lastModified: lastUpdated,
+            lastModified: homeUpdated,
             changeFrequency: 'weekly',
             priority: 1,
         },

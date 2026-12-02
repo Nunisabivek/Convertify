@@ -2,8 +2,8 @@ import Link from "next/link"
 import { GooglePlayButton } from "@/components/ui/google-play-badge"
 
 // Every indexable tool page is linked from here, so every page on the site
-// passes link equity to every tool. ocr-pdf and pdf-to-pdfa are deliberately
-// absent: they are noindex until they do what their queries promise.
+// passes link equity to every tool. pdf-to-pdfa and powerpoint-to-pdf are
+// deliberately absent: they are noindex until they ship.
 const toolColumns: { title: string; links: { href: string; label: string }[] }[] = [
     {
         title: "Organize PDF",
@@ -16,6 +16,7 @@ const toolColumns: { title: string; links: { href: string; label: string }[] }[]
             { href: "/rotate-pdf", label: "Rotate PDF" },
             { href: "/crop-pdf", label: "Crop PDF" },
             { href: "/add-page-numbers", label: "Add Page Numbers" },
+            { href: "/ocr-pdf", label: "Scan to PDF" },
         ],
     },
     {
@@ -98,7 +99,7 @@ export function Footer() {
                 <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-6 mb-12">
                     {toolColumns.map((col) => (
                         <div key={col.title}>
-                            <h4 className="font-semibold text-slate-900 mb-3 text-sm">{col.title}</h4>
+                            <p className="font-semibold text-slate-900 mb-3 text-sm">{col.title}</p>
                             <ul className="space-y-2 text-sm text-slate-600">
                                 {col.links.map((link) => (
                                     <li key={link.href}>
@@ -111,7 +112,7 @@ export function Footer() {
 
                     {/* Resources */}
                     <div>
-                        <h4 className="font-semibold text-slate-900 mb-3 text-sm">Resources</h4>
+                        <p className="font-semibold text-slate-900 mb-3 text-sm">Resources</p>
                         <ul className="space-y-2 text-sm text-slate-600">
                             <li><Link href="/all-tools" className={`${linkClass} font-medium`}>All Tools</Link></li>
                             <li><Link href="/blog" className={linkClass}>Blog & Guides</Link></li>

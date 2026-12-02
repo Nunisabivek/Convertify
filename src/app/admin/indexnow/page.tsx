@@ -30,8 +30,6 @@ const TOP_PAGES = [
     '/pdf-to-excel',
     '/excel-to-pdf',
     '/pdf-to-powerpoint',
-    '/powerpoint-to-pdf',
-    '/pdf-to-pdfa',
     '/pdf-to-jpg',
     '/jpg-to-pdf',
     '/pdf-to-png',

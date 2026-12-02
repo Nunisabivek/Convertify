@@ -1,5 +1,3 @@
-"use client"
-
 import type { BlogPost } from "@/lib/blog-data"
 
 interface BlogPostSchemaProps {
@@ -10,24 +8,23 @@ interface BlogPostSchemaProps {
 export function BlogPostSchema({ post, url }: BlogPostSchemaProps) {
     const articleSchema = {
         "@context": "https://schema.org",
-        "@type": "Article",
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
         "headline": post.title,
         "description": post.excerpt,
         "image": "https://convertify.work/images/og-banner.png",
         "datePublished": post.date,
         "dateModified": post.date,
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
         "author": {
-            "@type": "Organization",
-            "name": "Convertify",
-            "url": "https://convertify.work"
+            "@id": "https://convertify.work/#organization"
         },
         "publisher": {
-            "@type": "Organization",
-            "name": "Convertify",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://convertify.work/images/Convertify.png"
-            }
+            "@id": "https://convertify.work/#organization"
+        },
+        "isPartOf": {
+            "@id": "https://convertify.work/#website"
         },
         "mainEntityOfPage": {
             "@type": "WebPage",
@@ -35,7 +32,7 @@ export function BlogPostSchema({ post, url }: BlogPostSchemaProps) {
         },
         "keywords": post.keywords.join(", "),
         "articleSection": post.category,
-        "wordCount": post.content.split(/\s+/).length
+        "wordCount": post.content.trim().split(/\s+/).length
     }
 
     // FAQ Schema if FAQs exist

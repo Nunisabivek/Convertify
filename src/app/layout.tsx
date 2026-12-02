@@ -32,31 +32,46 @@ const rubik = Rubik({
 // so the splash never flashes on reload.
 const LAUNCH_GUARD = "try{if(sessionStorage.getItem('convertify_splash_shown'))document.documentElement.setAttribute('data-launched','')}catch(e){}";
 
-// Website Schema
+// Website Schema — linked to the root Organization entity via @id.
+// Note: SearchAction is omitted because Google retired Sitelinks Search Box
+// and /all-tools does not execute ?q= queries.
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": "https://convertify.work/#website",
   name: "Convertify",
   url: "https://convertify.work",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: "https://convertify.work/all-tools?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
+  inLanguage: "en",
+  publisher: {
+    "@id": "https://convertify.work/#organization",
+  },
 };
 
-// Organization Schema
+// Organization Schema — single authoritative entity node referenced across pages
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://convertify.work/#organization",
   name: "Convertify",
   url: "https://convertify.work",
+  foundingDate: "2024-01-01",
+  description:
+    "Convertify builds free, privacy-first PDF, image, and data conversion tools that run locally in the browser with zero server uploads.",
   logo: {
     "@type": "ImageObject",
+    "@id": "https://convertify.work/#logo",
     url: "https://convertify.work/images/Convertify.png",
     width: 512,
     height: 512
   },
+  knowsAbout: [
+    "PDF manipulation",
+    "PDF compression",
+    "Image conversion",
+    "Document privacy",
+    "Browser-based file processing",
+    "Client-side cryptography",
+  ],
   // Official listings, so search engines and AI answers can tell this
   // Convertify apart from unrelated apps with the same name.
   sameAs: [
@@ -67,7 +82,8 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
-    email: "support@convertify.work"
+    email: "support@convertify.work",
+    url: "https://convertify.work/contact",
   }
 };
 

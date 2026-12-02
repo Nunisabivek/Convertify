@@ -4,6 +4,7 @@ import { Shield, Zap, Globe, Lock, Users, Heart, FileCheck, Code2, Calendar } fr
 import { IS_MOBILE_BUILD } from "@/lib/is-mobile-build"
 import { MobileAboutPage } from "@/components/mobile"
 import { appDocumentTitle, MOBILE_ABOUT_TITLE } from "@/lib/document-title"
+import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema"
 
 export const metadata: Metadata = {
     title: appDocumentTitle("About Convertify — Privacy-First, Browser-Based PDF Tools", MOBILE_ABOUT_TITLE),
@@ -12,38 +13,28 @@ export const metadata: Metadata = {
     openGraph: {
         title: "About Convertify — Privacy-First File Tools",
         description: "How we build, test, and review every PDF and file tool on Convertify. Learn about our editorial standards, security model, and team.",
-        url: "/about",
+        url: "https://convertify.work/about",
+        siteName: "Convertify",
+        type: "website",
+        images: [{ url: "https://convertify.work/images/og-banner.png", width: 1200, height: 630, alt: "About Convertify" }],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "About Convertify — Privacy-First File Tools",
+        description: "How we build, test, and review every PDF and file tool on Convertify.",
+        images: ["https://convertify.work/images/og-banner.png"],
     },
 }
 
 const aboutPageSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
+    "@id": "https://convertify.work/about#webpage",
     "url": "https://convertify.work/about",
-    "mainEntity": {
-        "@type": "Organization",
-        "name": "Convertify",
-        "url": "https://convertify.work",
-        "logo": "https://convertify.work/images/Convertify.png",
-        "foundingDate": "2024-01-01",
-        "description":
-            "Convertify is a privacy-first, browser-based file conversion suite. Every tool processes files client-side — nothing is uploaded to any server.",
-        "knowsAbout": [
-            "PDF manipulation",
-            "PDF compression",
-            "Image conversion",
-            "Document privacy",
-            "Browser-based file processing",
-            "Client-side cryptography",
-            "AES-256 encryption",
-        ],
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "customer support",
-            "email": "support@convertify.work",
-            "url": "https://convertify.work/contact",
-        },
-    },
+    "name": "About Convertify",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://convertify.work/#website" },
+    "mainEntity": { "@id": "https://convertify.work/#organization" },
 }
 
 export default function AboutPage() {
@@ -53,6 +44,12 @@ export default function AboutPage() {
 
     return (
         <div className="flex flex-col items-center">
+            <BreadcrumbSchema
+                items={[
+                    { name: "Home", url: "/" },
+                    { name: "About", url: "/about" },
+                ]}
+            />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
@@ -67,7 +64,7 @@ export default function AboutPage() {
                         No uploads. No servers. No compromises.
                     </p>
                     <p className="text-sm text-slate-500 text-center">
-                        Last reviewed: <time dateTime="2026-04-26">April 26, 2026</time>
+                        Last reviewed: <time dateTime="2026-12-02">December 2, 2026</time>
                     </p>
                 </div>
             </section>
@@ -211,9 +208,9 @@ export default function AboutPage() {
                         <div>
                             <h3 className="font-semibold text-slate-900">Open-source libraries we trust</h3>
                             <p>
-                                Convertify is built on battle-tested open-source: <strong>pdf-lib</strong> for PDF construction,
-                                <strong> pdf.js</strong> (Mozilla) for rendering, <strong>WebAssembly</strong> ports of libvips for image processing,
-                                and <strong>Web Crypto API</strong> for AES-256 encryption. No proprietary black boxes.
+                                Convertify is built on battle-tested open-source libraries and browser APIs: <strong>pdf-lib</strong> for PDF construction,
+                                <strong> pdf.js</strong> (Mozilla) for rendering, <strong>mammoth</strong> and <strong>SheetJS</strong> for Office documents,
+                                <strong> HTML5 Canvas</strong> for image conversion and resizing, and browser-side <strong>AES-256</strong> encryption. No proprietary black boxes.
                             </p>
                         </div>
                     </div>

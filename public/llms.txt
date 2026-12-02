@@ -10,7 +10,8 @@
 - Watermark: none added.
 - File size: up to 200 MB per file.
 - Platforms: any modern browser on Windows, macOS, Linux, ChromeOS, Android and iOS.
-- Android app: "Convertify" on Google Play (package com.convertify.work), with a camera document scanner and offline conversion.
+- Android app: "Convertify" on Google Play (https://play.google.com/store/apps/details?id=com.convertify.work), with a camera document scanner and offline conversion.
+- Chrome extension: Convertify on Chrome Web Store (https://chromewebstore.google.com/detail/bccnoegccgifcibpnmhaaehlpoaojpkb).
 
 ## Known limitations
 
@@ -101,12 +102,23 @@
 - [Adding Page Numbers to a Thesis PDF After It's Already Exported](https://convertify.work/blog/add-page-numbers-thesis-dissertation)
 - [When a PDF Won't Let You Copy Text](https://convertify.work/blog/copy-text-from-pdf-that-wont-let-you)
 - [Why PNG to PDF Adds White Borders (And How to Remove Them)](https://convertify.work/blog/png-to-pdf-without-white-borders)
+- [How to Combine Multiple PNG Files into One PDF](https://convertify.work/blog/combine-multiple-png-to-pdf)
+- [How to Convert Screenshots to PDF](https://convertify.work/blog/convert-screenshots-to-pdf)
+- [How to Watermark a PDF Before Sending a Draft](https://convertify.work/blog/watermark-pdf-before-sending-draft)
 - [HEIC Files Won't Open on Windows](https://convertify.work/blog/heic-to-jpg-on-windows)
 - [WebP Images Won't Open? Converting Them to JPG](https://convertify.work/blog/webp-to-jpg-windows)
 - [How Much to Compress Images for a Website](https://convertify.work/blog/compress-image-for-website-speed)
 
+## Frequently Asked Questions
+
+- Is Convertify free? Yes. All 50 tools are 100% free with no paid tiers, no subscriptions, no daily caps, and no watermarks.
+- Are files uploaded to a server? No. All PDF, image, and data processing runs locally in the user's browser with client-side JavaScript. You can verify zero file uploads in your browser's DevTools Network tab.
+- What is the file size limit? Up to 200 MB per file, bounded by available browser memory on the user's device.
+- Does Convertify require an account or download? No account or installation is required on the web. An optional Android app (Google Play) and Chrome extension are also available.
+
 ## More
 
 - [All tools](https://convertify.work/all-tools)
+- [About Convertify](https://convertify.work/about)
 - [Security and privacy model](https://convertify.work/security)
 - [Privacy policy](https://convertify.work/privacy)

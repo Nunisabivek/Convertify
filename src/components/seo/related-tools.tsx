@@ -23,6 +23,16 @@ import {
     Gauge,
     UserRound,
     Eraser,
+    Camera,
+    Crop,
+    FileMinus2,
+    Lock,
+    LockOpen,
+    PenTool,
+    Signature,
+    FileSearch,
+    WandSparkles,
+    Presentation,
     LucideIcon
 } from "lucide-react"
 
@@ -45,8 +55,14 @@ const allTools: Tool[] = [
     { title: "Compress PDF", href: "/compress-pdf", icon: Minimize2, color: "bg-green-100 text-green-600", category: "organize" },
     { title: "Rotate PDF", href: "/rotate-pdf", icon: RotateCw, color: "bg-pink-100 text-pink-600", category: "organize" },
     { title: "Organize PDF", href: "/organize-pdf", icon: Grid3x3, color: "bg-violet-100 text-violet-600", category: "organize" },
+    { title: "Reorder PDF", href: "/reorder-pdf", icon: Grid3x3, color: "bg-indigo-100 text-indigo-600", category: "organize" },
+    { title: "Delete PDF Pages", href: "/delete-pdf-pages", icon: FileMinus2, color: "bg-rose-100 text-rose-600", category: "organize" },
+    { title: "Crop PDF", href: "/crop-pdf", icon: Crop, color: "bg-lime-100 text-lime-600", category: "organize" },
+    { title: "Scan to PDF", href: "/ocr-pdf", icon: Camera, color: "bg-sky-100 text-sky-600", category: "organize" },
     // Convert from PDF
     { title: "PDF to Word", href: "/pdf-to-word", icon: FileText, color: "bg-blue-100 text-blue-600", category: "convert-from" },
+    { title: "PDF to Excel", href: "/pdf-to-excel", icon: Sheet, color: "bg-emerald-100 text-emerald-600", category: "convert-from" },
+    { title: "PDF to PowerPoint", href: "/pdf-to-powerpoint", icon: Presentation, color: "bg-orange-100 text-orange-600", category: "convert-from" },
     { title: "PDF to JPG", href: "/pdf-to-jpg", icon: FileImage, color: "bg-purple-100 text-purple-600", category: "convert-from" },
     { title: "PDF to PNG", href: "/pdf-to-png", icon: FileImage, color: "bg-fuchsia-100 text-fuchsia-600", category: "convert-from" },
     { title: "PDF to Text", href: "/pdf-to-text", icon: FileText, color: "bg-gray-100 text-gray-600", category: "convert-from" },
@@ -55,6 +71,7 @@ const allTools: Tool[] = [
     { title: "JPG to PDF", href: "/jpg-to-pdf", icon: ImageIcon, color: "bg-rose-100 text-rose-600", category: "convert-to" },
     { title: "PNG to PDF", href: "/png-to-pdf", icon: ImageIcon, color: "bg-violet-100 text-violet-600", category: "convert-to" },
     { title: "Excel to PDF", href: "/excel-to-pdf", icon: Sheet, color: "bg-emerald-100 text-emerald-600", category: "convert-to" },
+    { title: "Text to PDF", href: "/text-to-pdf", icon: FileText, color: "bg-slate-100 text-slate-600", category: "convert-to" },
     { title: "HTML to PDF", href: "/html-to-pdf", icon: Code, color: "bg-rose-100 text-rose-600", category: "convert-to" },
     { title: "Markdown to PDF", href: "/markdown-to-pdf", icon: FileText, color: "bg-violet-100 text-violet-600", category: "convert-to" },
     { title: "TIFF to PDF", href: "/tiff-to-pdf", icon: FileImage, color: "bg-indigo-100 text-indigo-600", category: "convert-to" },
@@ -68,10 +85,17 @@ const allTools: Tool[] = [
     { title: "SVG to PNG", href: "/svg-to-png", icon: FileImage, color: "bg-indigo-100 text-indigo-600", category: "image" },
     { title: "BMP to JPG", href: "/bmp-to-jpg", icon: ImageIcon, color: "bg-pink-100 text-pink-600", category: "image" },
     { title: "GIF to PNG", href: "/gif-to-png", icon: ImageIcon, color: "bg-rose-100 text-rose-600", category: "image" },
-    // Edit PDF
+    // Edit & Secure PDF
+    { title: "Edit PDF", href: "/edit-pdf", icon: PenTool, color: "bg-purple-100 text-purple-600", category: "edit" },
+    { title: "Sign PDF", href: "/sign-pdf", icon: Signature, color: "bg-indigo-100 text-indigo-600", category: "edit" },
     { title: "Watermark PDF", href: "/watermark-pdf", icon: Droplet, color: "bg-blue-100 text-blue-600", category: "edit" },
     { title: "Add Page Numbers", href: "/add-page-numbers", icon: Hash, color: "bg-fuchsia-100 text-fuchsia-600", category: "edit" },
+    { title: "Protect PDF", href: "/protect-pdf", icon: Lock, color: "bg-blue-100 text-blue-600", category: "security" },
+    { title: "Unlock PDF", href: "/unlock-pdf", icon: LockOpen, color: "bg-emerald-100 text-emerald-600", category: "security" },
+    { title: "Redact PDF", href: "/redact-pdf", icon: FileMinus2, color: "bg-slate-100 text-slate-700", category: "security" },
     // Advanced
+    { title: "Compare PDF", href: "/compare-pdf", icon: FileSearch, color: "bg-cyan-100 text-cyan-600", category: "advanced" },
+    { title: "Repair PDF", href: "/repair-pdf", icon: WandSparkles, color: "bg-amber-100 text-amber-600", category: "advanced" },
     { title: "AutoCAD PDF Editor", href: "/autocad-pdf-editor", icon: FileCode, color: "bg-blue-100 text-blue-600", category: "advanced" },
     // Developer tools
     { title: "CSV to JSON", href: "/csv-to-json", icon: FileJson, color: "bg-emerald-100 text-emerald-600", category: "developer" },

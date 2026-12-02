@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import Script from 'next/script';
 import WebHomePage from '@/components/home/WebHomePage';
 import { allIndexableBlogPosts } from '@/lib/blog-data';
 import { MobileHomePage } from '@/components/mobile';
@@ -33,40 +32,53 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Convertify — Free Online PDF Tools, No Upload',
+    description: 'Free PDF tools that run on your device. Merge, compress, and convert without uploading files. No sign-up, no watermark.',
+    images: ['https://convertify.work/images/og-banner.png'],
+  },
 };
 
-// SoftwareApplication Schema for homepage
+// SoftwareApplication Schema for homepage — rendered as native SSR <script> so
+// search crawlers and AI agents (GPTBot, ClaudeBot, PerplexityBot) read it in
+// the initial HTML without needing JavaScript hydration.
 const softwareSchema = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
+  '@type': ['SoftwareApplication', 'WebApplication'],
+  '@id': 'https://convertify.work/#app',
   name: 'Convertify',
-  applicationCategory: 'WebApplication',
-  operatingSystem: 'Any',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Windows, macOS, Linux, ChromeOS, iOS, Android',
+  isAccessibleForFree: true,
+  inLanguage: 'en',
   offers: {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
   },
-  description: 'Convertify offers free online PDF tools — merge, convert, compress, split, and edit PDFs. Convert PDF to images, PDF to Word, and 30+ tools. No download required, no hidden fees. Works entirely in your browser.',
+  description: 'Convertify offers 50 free online PDF, image, and data conversion tools — merge, compress, split, edit, sign, and convert files entirely in your browser with zero server uploads.',
   url: 'https://convertify.work',
   image: 'https://convertify.work/images/og-banner.png',
   featureList: [
     'Merge PDF files',
     'Split PDF pages',
-    'Compress PDF size',
-    'Convert JPG to PDF',
-    'Convert PDF to JPG',
-    'Convert Word to PDF',
-    'Convert PDF to Word',
-    'Edit PDF documents',
-    'Protect PDF with password',
-    'Unlock PDF files',
+    'Compress PDF to exact KB or MB targets',
+    'Convert JPG and PNG to PDF',
+    'Convert PDF to JPG, PNG, Word, Excel, and PowerPoint',
+    'Edit, sign, redact, crop, and watermark PDFs',
+    'Protect PDF with AES-256 password or unlock PDFs',
+    'Passport photo maker, background remover, and image converters',
   ],
-  softwareVersion: '1.0',
+  softwareVersion: '2.1',
   author: {
-    '@type': 'Organization',
-    name: 'Convertify',
-    url: 'https://convertify.work',
+    '@id': 'https://convertify.work/#organization',
+  },
+  publisher: {
+    '@id': 'https://convertify.work/#organization',
+  },
+  isPartOf: {
+    '@id': 'https://convertify.work/#website',
   },
 };
 
@@ -77,8 +89,7 @@ export default function Home() {
 
   return (
     <>
-      <Script
-        id="software-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
       />

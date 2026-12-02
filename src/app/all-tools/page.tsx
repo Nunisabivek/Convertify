@@ -32,10 +32,12 @@ import {
     Gauge,
     UserRound,
     Eraser,
+    Camera,
 } from "lucide-react"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { AdBanner } from "@/components/ads/banner"
+import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema"
 import { Metadata } from "next"
 import { IS_MOBILE_BUILD } from "@/lib/is-mobile-build"
 import { MobileToolsDashboard } from "@/components/mobile"
@@ -44,10 +46,24 @@ import { InToolPlayStoreCallout } from "@/components/ui/google-play-badge"
 
 export const metadata: Metadata = {
     title: appDocumentTitle("All Free PDF & Image Tools — No Sign-Up, No Download", MOBILE_TOOLS_TITLE),
-    description: "Browse 30+ free PDF tools from Convertify. Merge, split, compress, convert PDF to Word and images online. No download, no registration, and no watermarks.",
+    description: "Browse 50 free PDF, image, and data tools from Convertify. Merge, split, compress, edit, and convert files in your browser. No uploads, no sign-up, no watermarks.",
     keywords: ["convertify tools", "free pdf tools", "pdf tools list", "all pdf converters", "online pdf editor", "pdf to images converter online"],
     alternates: {
         canonical: "https://convertify.work/all-tools",
+    },
+    openGraph: {
+        title: "All Free PDF & Image Tools — No Sign-Up, No Download",
+        description: "Browse 50 free PDF, image, and data tools that run locally in your browser. No uploads, no sign-up, no watermarks.",
+        url: "https://convertify.work/all-tools",
+        siteName: "Convertify",
+        type: "website",
+        images: [{ url: "https://convertify.work/images/og-banner.png", width: 1200, height: 630, alt: "All Free PDF & Image Tools — Convertify" }],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "All Free PDF & Image Tools — No Sign-Up, No Download",
+        description: "Browse 50 free PDF, image, and data tools that run locally in your browser.",
+        images: ["https://convertify.work/images/og-banner.png"],
     },
 }
 
@@ -87,6 +103,7 @@ const tools: { category: string; items: Tool[] }[] = [
             { title: "Watermark PDF", description: "Stamp a text watermark across every page.", icon: Droplet, href: "/watermark-pdf", color: "text-sky-600 bg-sky-50" },
             { title: "Edit PDF", description: "Add text, freehand notes, highlights, and stamps to PDF.", icon: FilePenLine, href: "/edit-pdf", color: "text-purple-600 bg-purple-50" },
             { title: "Compare PDF", description: "Find visual and text differences between two PDF versions.", icon: FileSearch, href: "/compare-pdf", color: "text-cyan-600 bg-cyan-50" },
+            { title: "Scan Documents to PDF", description: "Camera scanner with page-edge detection, shadow removal, and filters.", icon: Camera, href: "/ocr-pdf", color: "text-sky-600 bg-sky-50" },
         ]
     },
     {
@@ -164,8 +181,33 @@ export default function AllToolsPage() {
         return <MobileToolsDashboard />
     }
 
+    const itemListSchema = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Convertify Free Online PDF, Image & Data Tools",
+        "url": "https://convertify.work/all-tools",
+        "numberOfItems": totalTools,
+        "itemListElement": liveTools.map((tool, index) => ({
+            "@type": "ListItem",
+            "position": index + 1,
+            "name": tool.title,
+            "description": tool.description,
+            "url": `https://convertify.work${tool.href}`,
+        })),
+    }
+
     return (
         <div className="container py-12 space-y-16">
+            <BreadcrumbSchema
+                items={[
+                    { name: "Home", url: "/" },
+                    { name: "All Tools", url: "/all-tools" },
+                ]}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+            />
             <div className="text-center space-y-4">
                 <h1 className="text-4xl font-bold tracking-tight">All Free PDF Tools ({totalTools} Working Tools)</h1>
                 <p className="text-xl text-slate-500 max-w-2xl mx-auto">

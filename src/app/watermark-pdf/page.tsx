@@ -24,6 +24,20 @@ export const metadata: Metadata = {
     alternates: {
         canonical: "https://convertify.work/watermark-pdf",
     },
+    openGraph: {
+        title: seoData.title,
+        description: seoData.description,
+        url: "https://convertify.work/watermark-pdf",
+        siteName: "Convertify",
+        type: "website",
+        images: [{ url: "https://convertify.work/images/og-banner.png", width: 1200, height: 630, alt: seoData.title }],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: seoData.title,
+        description: seoData.description,
+        images: ["https://convertify.work/images/og-banner.png"],
+    },
 }
 
 export default function Page() {
@@ -40,7 +54,7 @@ export default function Page() {
                 items={[
                     { name: "Home", url: "/" },
                     { name: "All Tools", url: "/all-tools" },
-                    { name: "Watermark Pdf", url: "/watermark-pdf" }
+                    { name: "Watermark PDF", url: "/watermark-pdf" }
                 ]}
             />
             <SoftwareApplicationSchema

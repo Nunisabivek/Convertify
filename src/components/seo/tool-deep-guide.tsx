@@ -60,7 +60,7 @@ export function ToolDeepGuide({ toolSlug, toolName }: ToolDeepGuideProps) {
                                 {i + 1}
                             </span>
                             <div>
-                                <h4 className="font-semibold text-slate-900 mb-1">{s.title}</h4>
+                                <h3 className="font-semibold text-slate-900 mb-1">{s.title}</h3>
                                 <p className="text-slate-600 leading-relaxed">{s.body}</p>
                             </div>
                         </li>
